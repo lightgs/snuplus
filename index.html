@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>SNUPlus 업무 대시보드</title>
 <meta name="robots" content="noindex,nofollow">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src data:; connect-src https://script.google.com https://script.googleusercontent.com; base-uri 'none'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' 'unsafe-inline'; style-src 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src data:; connect-src https://script.google.com https://script.googleusercontent.com; base-uri 'none'; form-action 'none'">
 <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@300;400;500;700&family=Playfair+Display:wght@700;800&display=swap" rel="stylesheet">
 <style>
 :root {
@@ -303,7 +303,7 @@ textarea.mi{resize:vertical;min-height:68px;line-height:1.5}
 <body>
 <div class="page">
   <div id="root"></div>
-  <div class="footer"><div class="footer-text">© 2026 서울대학교 교육협력센터 · SNUPlus · v4.0 · 제작 2026-12-10 00:23 · 로그인한 사용자만 열람할 수 있습니다</div></div>
+  <div class="footer"><div class="footer-text">© 2026 서울대학교 교육협력센터 · SNUPlus · v4.1 · 제작 2026-12-10 01:29 · 로그인한 사용자만 열람할 수 있습니다</div></div>
 </div>
 
 <div class="modal-overlay" id="editModal" onclick="handleOverlayClick(event)">
@@ -334,6 +334,7 @@ textarea.mi{resize:vertical;min-height:68px;line-height:1.5}
   </div>
 </div>
 
+<script src="config.js"></script>
 <script>
 
 /* ── ICONS ── */
@@ -371,7 +372,8 @@ const EMBLEM=`<img src="data:image/png;base64,/9j/4AAQSkZJRgABAQAAAQABAAD/4gHYSU
    설정 · 로그인 · 서버 통신
    링크/업데이트 데이터는 이 파일에 없습니다. 로그인 후 서버(Apps Script)에서만 받아옵니다.
    ─────────────────────────────────────────────── */
-const API_URL='';   /* ← Apps Script 웹앱 주소(배포 후 입력). 예: https://script.google.com/macros/s/AKfy.../exec */
+/* 서버 주소는 같은 폴더의 config.js 에서 읽습니다 (설치 2단계) */
+const API_URL=String((window.SNUPLUS_API||'')).trim();
 const SESS_KEY='snuplus_sess';
 const TEAMS=['센터','교육기획팀','교육운영팀','교육지원팀','스누콤','스누미래핵심역량','스누로','스누음악멘토링','스누융합과학배움터','스누미래교육','스누디딤돌학교','스누새라배움'];
 const STATUSES=['접수','진행중','완료'];
@@ -1031,7 +1033,7 @@ function renderLogin(){
       <button class="lg-btn" id="lgBtn" type="submit"${API_URL?'':' disabled'}>로그인</button>
     </form>
     <div class="lg-note">${ad?'관리자 계정은 센터 책임자가 발급합니다.':'열람 비밀번호는 센터 담당자에게 문의하세요.'}</div>
-    ${API_URL?'':'<div class="lg-warn">서버 주소가 아직 설정되지 않았습니다. 설치 가이드 3단계(웹앱 배포)를 마친 뒤 API_URL에 주소를 넣어야 로그인할 수 있습니다.</div>'}
+    ${API_URL?'':'<div class="lg-warn">서버 주소가 아직 설정되지 않았습니다. 설치 가이드의 웹앱 배포를 마친 뒤 config.js 에 주소를 넣어야 로그인할 수 있습니다.</div>'}
   </div></div>`;
 }
 
